@@ -1,5 +1,7 @@
 package pl.takuba.modules.osint;
 
+import pl.takuba.modules.osint.tools.DnsLookup;
+
 import java.util.Scanner;
 
 public class OsintMenu {
@@ -21,8 +23,9 @@ public class OsintMenu {
     private boolean choice(){
             System.out.println("[1] Username Lookup\n" +
                     "[2] Email Analysis\n" +
-                    "[3] Domain Analysis\n" +
+                    "[3] DNS Lookup\n" +
                     "[4] IP Analysis\n" +
+                    "[5] RDAP Lookup\n"+
                     "[back] Back to main menu");
 
 
@@ -37,11 +40,17 @@ public class OsintMenu {
                 return true;
 
             case "3":
-                System.out.println("Domain Analysis selected");
+                System.out.println("DNS Lookup selected");
+                DnsLookup dnsLookup = new DnsLookup();
+                dnsLookup.run();
                 return true;
 
             case "4":
-                System.out.println("IP Analysis");
+                System.out.println("IP Analysis selected ");
+                return true;
+
+            case "5":
+                System.out.println("RDAP Lookup selected");
                 return true;
 
             case "back":
