@@ -1,6 +1,7 @@
 package pl.takuba.modules.osint;
 
 import pl.takuba.modules.osint.tools.DnsLookup;
+import pl.takuba.modules.osint.tools.RdapLookup;
 
 import java.util.Scanner;
 
@@ -51,6 +52,8 @@ public class OsintMenu {
 
             case "5":
                 System.out.println("RDAP Lookup selected");
+                RdapLookup rdapLookup = new RdapLookup();
+                rdapLookup.run();
                 return true;
 
             case "back":
