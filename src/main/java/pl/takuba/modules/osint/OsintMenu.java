@@ -1,6 +1,7 @@
 package pl.takuba.modules.osint;
 
 import pl.takuba.modules.osint.tools.DnsLookup;
+import pl.takuba.modules.osint.tools.PeopleUsernameLookup;
 import pl.takuba.modules.osint.tools.RdapLookup;
 
 import java.util.Scanner;
@@ -27,6 +28,7 @@ public class OsintMenu {
                     "[3] DNS Lookup\n" +
                     "[4] IP Analysis\n" +
                     "[5] RDAP Lookup\n"+
+                    "[6] People Username Lookup\n"+
                     "[back] Back to main menu");
 
 
@@ -55,6 +57,10 @@ public class OsintMenu {
                 RdapLookup rdapLookup = new RdapLookup();
                 rdapLookup.run();
                 return true;
+            case "6":
+                System.out.println("People Username Lookup selected");
+                PeopleUsernameLookup lookup = new PeopleUsernameLookup();
+                lookup.run();
 
             case "back":
                 System.out.println("Back");
