@@ -1,6 +1,7 @@
 package pl.takuba.modules.osint;
 
 import pl.takuba.modules.osint.tools.DnsLookup;
+import pl.takuba.modules.osint.tools.IPLookup;
 import pl.takuba.modules.osint.tools.PeopleUsernameLookup;
 import pl.takuba.modules.osint.tools.RdapLookup;
 
@@ -24,11 +25,10 @@ public class OsintMenu {
     }
     private boolean choice(){
             System.out.println("[1] Username Lookup\n" +
-                    "[2] Email Analysis\n" +
+                    "[2] HTTP Header Checker\n" +
                     "[3] DNS Lookup\n" +
-                    "[4] IP Analysis\n" +
+                    "[4] IP Lookup\n" +
                     "[5] RDAP Lookup\n"+
-                    "[6] People Username Lookup\n"+
                     "[back] Back to main menu");
 
 
@@ -37,9 +37,11 @@ public class OsintMenu {
         switch (choice){
             case "1":
                 System.out.println(" Username Lookup selected");
+                PeopleUsernameLookup peopleUsernameLookup = new PeopleUsernameLookup();
+                peopleUsernameLookup.run();
                 return true;
             case "2":
-                System.out.println("Email Analysis selected");
+                System.out.println("HTTP Header Checker selected");
                 return true;
 
             case "3":
@@ -49,7 +51,9 @@ public class OsintMenu {
                 return true;
 
             case "4":
-                System.out.println("IP Analysis selected ");
+                System.out.println("IP Lookup selected ");
+                IPLookup ipLookup = new IPLookup();
+                ipLookup.run();
                 return true;
 
             case "5":
@@ -57,10 +61,7 @@ public class OsintMenu {
                 RdapLookup rdapLookup = new RdapLookup();
                 rdapLookup.run();
                 return true;
-            case "6":
-                System.out.println("People Username Lookup selected");
-                PeopleUsernameLookup lookup = new PeopleUsernameLookup();
-                lookup.run();
+
 
             case "back":
                 System.out.println("Back");
