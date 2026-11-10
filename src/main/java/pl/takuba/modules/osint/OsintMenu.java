@@ -1,9 +1,6 @@
 package pl.takuba.modules.osint;
 
-import pl.takuba.modules.osint.tools.DnsLookup;
-import pl.takuba.modules.osint.tools.IPLookup;
-import pl.takuba.modules.osint.tools.PeopleUsernameLookup;
-import pl.takuba.modules.osint.tools.RdapLookup;
+import pl.takuba.modules.osint.tools.*;
 
 import java.util.Scanner;
 
@@ -42,6 +39,8 @@ public class OsintMenu {
                 return true;
             case "2":
                 System.out.println("HTTP Header Checker selected");
+                HTTPHeaderChecker httpHeaderChecker = new HTTPHeaderChecker();
+                httpHeaderChecker.run();
                 return true;
 
             case "3":
