@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass="root" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox prefHeight="100.0" prefWidth="200.0" styleClass="top-bar" BorderPane.alignment="CENTER">
+         <children>
+            <Label prefHeight="31.0" prefWidth="110.0" text="Takuba Multi-Tool">
+               <font>
+                  <Font name="Arial" size="13.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <VBox prefHeight="200.0" prefWidth="100.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="Dashboard" />
+            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="OSINT" />
+            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="Networking" />
+            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="Local" />
+            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="Settings" />
+         </children>
+      </VBox>
+   </left>
+   <bottom>
+      <HBox prefHeight="100.0" prefWidth="1077.0" styleClass="status-bar" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="status-text" text="Takuba Multi-Tool | Version 1.0" />
+         </children>
+      </HBox>
+   </bottom>
+   <center>
+      <StackPane fx:id="contentArea" prefHeight="150.0" prefWidth="200.0" styleClass="content-area" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>

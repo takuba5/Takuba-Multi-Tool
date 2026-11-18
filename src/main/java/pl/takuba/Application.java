@@ -3,6 +3,9 @@ package pl.takuba;
 import pl.takuba.modules.osint.OsintMenu;
 
 import java.util.Scanner;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 
 public class Application {
     private final Scanner scanner= new Scanner(System.in);

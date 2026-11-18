@@ -1,0 +1,66 @@
+
+/* Main application */
+
+.root {
+    -fx-background-color: #17191D;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Top bar */
+
+.top-bar {
+    -fx-background-color: #22252B;
+    -fx-padding: 12px 20px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Sidebar */
+
+.sidebar {
+    -fx-background-color: #22252B;
+    -fx-padding: 20px 12px;
+    -fx-spacing: 10px;
+}
+
+/* Navigation buttons */
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #B8BDC7;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10px 14px;
+    -fx-background-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #30343B;
+    -fx-text-fill: white;
+}
+
+/* Active navigation */
+
+.nav-button-active {
+    -fx-background-color: #303B4C;
+    -fx-text-fill: #60A5FA;
+}
+
+/* Main content */
+
+.content-area {
+    -fx-background-color: #17191D;
+    -fx-padding: 25px;
+}
+
+/* Status bar */
+
+.status-bar {
+    -fx-background-color: #22252B;
+    -fx-padding: 8px 15px;
+}
+
+.status-text {
+    -fx-text-fill: #8B929E;
+    -fx-font-size: 11px;
+}
