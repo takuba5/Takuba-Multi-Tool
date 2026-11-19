@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass="root" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass="root" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.MainController">
    <top>
       <HBox prefHeight="100.0" prefWidth="200.0" styleClass="top-bar" BorderPane.alignment="CENTER">
          <children>
@@ -23,11 +23,11 @@
    <left>
       <VBox prefHeight="200.0" prefWidth="100.0" styleClass="sidebar" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="Dashboard" />
-            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="OSINT" />
-            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="Networking" />
-            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="Local" />
-            <Button mnemonicParsing="false" prefHeight="25.0" styleClass="nav-button-active" text="Settings" />
+            <Button fx:id="dashboardButton" mnemonicParsing="false" onAction="#showDashboard" prefHeight="25.0" styleClass="nav-button-active" text="Dashboard" />
+            <Button fx:id="osintButton" mnemonicParsing="false" onAction="#showOsint" prefHeight="25.0" text="OSINT" />
+            <Button fx:id="networkingButton" mnemonicParsing="false" onAction="#showNetworking" prefHeight="25.0" text="Networking" />
+            <Button fx:id="localButton" mnemonicParsing="false" onAction="#showLocal" prefHeight="25.0" text="Local" />
+            <Button fx:id="settingsButton" mnemonicParsing="false" onAction="#showSettings" prefHeight="25.0" text="Settings" />
          </children>
       </VBox>
    </left>

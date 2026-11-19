@@ -64,3 +64,88 @@
     -fx-text-fill: #8B929E;
     -fx-font-size: 11px;
 }
+/* =========================
+   DASHBOARD
+   ========================= */
+
+.dashboard {
+    -fx-background-color: #17191D;
+    -fx-padding: 30px;
+    -fx-spacing: 20px;
+}
+
+.dashboard-title {
+    -fx-text-fill: #E5E7EB;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.dashboard-subtitle {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 14px;
+}/* Dashboard cards */
+
+ .dashboard-cards {
+     -fx-spacing: 20px;
+ }
+
+ .dashboard-card {
+     -fx-background-color: #30343B;
+     -fx-background-radius: 10px;
+     -fx-padding: 20px;
+     -fx-spacing: 10px;
+     -fx-pref-width: 300px;
+ }
+
+ .dashboard-card-title {
+     -fx-text-fill: #E5E7EB;
+     -fx-font-size: 18px;
+     -fx-font-weight: bold;
+ }
+
+ .dashboard-card-number {
+     -fx-text-fill: #60A5FA;
+     -fx-font-size: 30px;
+     -fx-font-weight: bold;
+ }
+
+ .dashboard-card-description {
+     -fx-text-fill: #9CA3AF;
+     -fx-font-size: 12px;
+ }
+ /* Dashboard Quick Access */
+
+ .dashboard-section-title {
+     -fx-text-fill: #E5E7EB;
+     -fx-font-size: 20px;
+     -fx-font-weight: bold;
+ }
+
+ .quick-access {
+     -fx-spacing: 12px;
+ }
+
+.quick-access-item {
+    -fx-background-color: #30343B;
+    -fx-background-radius: 8px;
+    -fx-padding: 15px;
+    -fx-spacing: 10px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.quick-access-name {
+    -fx-text-fill: #E5E7EB;
+    -fx-font-size: 14px;
+}
+
+.quick-access-status {
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 12px;
+}
+.quick-access-item {
+    -fx-background-color: #30343B;
+    -fx-background-radius: 8px;
+    -fx-padding: 15px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 10px;
+}

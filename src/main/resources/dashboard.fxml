@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="dashboard" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.DashboardController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    <children>
+
+        <Label styleClass="dashboard-title" text="Takuba Multi Tool" />
+
+        <Label styleClass="dashboard-subtitle" text="Your personal cybersecurity toolkit" />
+
+        <!-- Dashboard statistic cards -->
+        <HBox spacing="20.0" styleClass="dashboard-cards">
+
+            <children>
+                <VBox prefWidth="300.0" styleClass="dashboard-card">
+                    <children>
+                        <Label styleClass="dashboard-card-title" text="OSINT Tools" />
+                        <Label styleClass="dashboard-card-number" text="5" />
+                        <Label styleClass="dashboard-card-description" text="Available tools" />
+                    </children>
+                </VBox>
+
+                <VBox prefWidth="300.0" styleClass="dashboard-card">
+                    <children>
+                        <Label styleClass="dashboard-card-title" text="Networking" />
+                        <Label styleClass="dashboard-card-number" text="0" />
+                        <Label styleClass="dashboard-card-description" text="Available tools" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <!-- Quick Access -->
+        <Label styleClass="dashboard-section-title" text="Quick Access" />
+
+        <HBox styleClass="quick-access-item">
+            <children>
+                <Label styleClass="quick-access-name" text="DNS Lookup" />
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Label styleClass="quick-access-status" text="Ready" />
+            </children>
+        </HBox>
+
+        <HBox styleClass="quick-access-item">
+            <children>
+                <Label styleClass="quick-access-name" text="IP Lookup" />
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Label styleClass="quick-access-status" text="Ready" />
+            </children>
+        </HBox>
+
+    </children>
+</VBox>
