@@ -1,37 +1,94 @@
 
 package pl.takuba.modules.osint.tools;
 
+import pl.takuba.modules.osint.OsintTool;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import java.util.Scanner;
 
-public class HTTPHeaderChecker {
 
-    private final Scanner scanner = new Scanner(System.in);
+public class HTTPHeaderChecker implements OsintTool {
 
     private final HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(6))
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();
 
-    public void run() {
 
-        System.out.println("Enter URL: ");
-        String input = scanner.nextLine().trim();
+
+    private boolean isValidURL(URI uri) {
+        String scheme = uri.getScheme();
+
+        return uri.isAbsolute()
+                &&
+                ("http".equalsIgnoreCase(scheme)
+                ||
+                "https".equalsIgnoreCase(scheme))
+                && uri.getHost() != null;
+    }
+
+    private String  analyzerSecurityHeaderS(HttpResponse<Void> response){
+        StringBuilder sb = new StringBuilder();
+        sb.append("\n===== Security Headers Analysis =====\n");
+
+        sb.append(CheckHeader(response, "Strict-Transport-Security")).append("\n");
+
+        sb.append(CheckHeader(response, "Content-Security-Policy")).append("\n");
+
+
+        sb.append(CheckHeader(response, "X-Content-Type-Options")).append("\n");
+
+
+        sb.append(CheckHeader(response, "X-Frame-Options")).append("\n");
+
+        sb.append(CheckHeader(response, "Referrer-Policy")).append("\n");
+
+        sb.append(CheckHeader(response, "Permissions-Policy")).append("\n");
+
+
+        return sb.toString();
+    }
+    private String  CheckHeader(HttpResponse<Void>response, String headerName){
+        String value = response.headers()
+                .firstValue(headerName)
+                .orElse("MISSING");
+
+        return headerName + ": " + value;
+    }
+
+    @Override
+    public String getName() {
+        return "HTTP Header Checker";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Inspect HTTP response headers and analyze security configurations.";
+    }
+
+    @Override
+    public String getInputLabel() {
+        return "Enter URL:";
+    }
+
+    @Override
+    public String execute(String input) {
+        StringBuilder result  = new StringBuilder();
+        input = input.trim();
         if (input.isEmpty()) {
-            System.err.println("URL cannot be empty.");
-            return;
+            result.append("\"URL cannot be empty.\"");
+            return result.toString();
         }
         try {
             URI uri = URI.create(input);
 
             if (!isValidURL(uri)) {
-                System.err.println("Invalid URL!");
-                return;
+                result.append("Invalid URL!");
+                return result.toString();
             }
 
             HttpRequest request = HttpRequest.newBuilder()
@@ -49,63 +106,41 @@ public class HTTPHeaderChecker {
                     .firstValue("Content-Type")
                     .orElse("N/A");
             String server = response.headers()
-                            .firstValue("Server")
-                            .orElse("N/A");
+                    .firstValue("Server")
+                    .orElse("N/A");
             String contentLength = response.headers()
-                            .firstValue("Content-Length")
-                            .orElse("N/A");
+                    .firstValue("Content-Length")
+                    .orElse("N/A");
             String location = response.headers()
-                            .firstValue("Location")
-                            .orElse("N/A");
+                    .firstValue("Location")
+                    .orElse("N/A");
 
-            System.out.println("\n===== HTTP Header Report =====");
-            System.out.println("URL: " + response.uri());
-            System.out.println("Status Code: " + response.statusCode());
-            System.out.println("Content-Type: " + contentType);
-            System.out.println("Server: " + server);
-            System.out.println("Content-Length: " + contentLength);
-            System.out.println("Location: " + location);
 
-            analyzerSecurityHeaderS(response);
+            result.append("\n===== HTTP Header Report =====\n");
+
+            result.append("URL: ").append(response.uri()).append("\n");
+
+            result.append("Status Code: ").append(response.statusCode()).append("\n");
+            result.append("Content-Type: " + contentType+"\n");
+            result.append("Server: " + server+"\n");
+
+            result.append("Content-Length: " + contentLength+"\n");
+            result.append("Location: " + location+"\n");
+
+            result.append(analyzerSecurityHeaderS(response));
             response.headers().map().forEach((name, values) -> {
-                System.out.println(name + ": " + String.join(", ", values));
+                result.append(name).append(": ").append(String.join(", ", values)).append("\n");
             });
 
         } catch (IllegalArgumentException e) {
-            System.err.println("Invalid URL format.");
+            result.append("Invalid URL format.");
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            System.err.println("Request interrupted.");
+            result.append("Request interrupted.");
         } catch (IOException e) {
-            System.err.println("Connection error: " + e.getMessage());
+            result.append("Connection error: " + e.getMessage());
         }
-    }
 
-    private boolean isValidURL(URI uri) {
-        String scheme = uri.getScheme();
-
-        return uri.isAbsolute()
-                &&
-                ("http".equalsIgnoreCase(scheme)
-                ||
-                "https".equalsIgnoreCase(scheme))
-                && uri.getHost() != null;
-    }
-
-    private void analyzerSecurityHeaderS(HttpResponse<Void> response){
-        System.out.println("\n===== Security Headers Analysis =====");
-        CheckHeader(response, "Strict-Transport-Security");
-        CheckHeader(response, "Content-Security-Policy");
-        CheckHeader(response, "X-Content-Type-Options");
-        CheckHeader(response, "X-Frame-Options");
-        CheckHeader(response, "Referrer-Policy");
-        CheckHeader(response, "Permissions-Policy");
-    }
-    private void CheckHeader(HttpResponse<Void>response, String headerName){
-        String value = response.headers()
-                .firstValue(headerName)
-                .orElse("MISSING");
-
-        System.out.println(headerName + ": " + value);
+        return result.toString();
     }
 }

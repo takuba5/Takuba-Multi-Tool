@@ -7,7 +7,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="osint-view" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.OsintToolController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="osint-view" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.OsintToolController">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
@@ -15,7 +15,7 @@
       <Label fx:id="titleLabel" styleClass="osint-title" text="DNS Lookup" />
       <Label fx:id="descriptionLabel" styleClass="osint-subtitle" text="Resolve domains and retrieve DNS records." />
       <Label fx:id="inputLabel" text="Enter domain or IP address:" />
-      <TextField fx:id="inputField" prefWidth="600.0" promptText="example.com or 8.8.8.8" />
+      <TextField fx:id="inputField" prefWidth="600.0" promptText="example.com or 8.8.8.8 or sth else" />
       <Button fx:id="runButton" mnemonicParsing="false" onAction="#runTool" text="RUN" />
       <Label text="Results" />
       <TextArea fx:id="resultArea" editable="false" prefHeight="300.0" prefWidth="900.0" promptText="Results will appear here..." />

@@ -40,7 +40,6 @@ public class OsintMenu {
             case "2":
                 System.out.println("HTTP Header Checker selected");
                 HTTPHeaderChecker httpHeaderChecker = new HTTPHeaderChecker();
-                httpHeaderChecker.run();
                 return true;
 
             case "3":
