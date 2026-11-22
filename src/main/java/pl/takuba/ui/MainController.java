@@ -61,6 +61,8 @@ public class MainController {
         try {
             String path = switch (viewName) {
                 case "Dashboard" -> "/dashboard.fxml";
+                case "OSINT" -> "/osint-view.fxml";
+
                 default -> null;
             };
             if (path == null) {

@@ -46,7 +46,7 @@ public class OsintMenu {
             case "3":
                 System.out.println("DNS Lookup selected");
                 DnsLookup dnsLookup = new DnsLookup();
-                dnsLookup.run();
+               // dnsLookup.run();
                 return true;
 
             case "4":

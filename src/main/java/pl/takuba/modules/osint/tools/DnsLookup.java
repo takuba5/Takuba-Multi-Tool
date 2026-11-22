@@ -1,19 +1,22 @@
 package pl.takuba.modules.osint.tools;
 
+
+import pl.takuba.modules.osint.OsintTool;
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
-import java.util.Scanner;
+
 import org.xbill.DNS.*;
 import org.xbill.DNS.Record;
 
-public class DnsLookup {
-    private final Scanner scanner = new Scanner(System.in);
+public class DnsLookup implements OsintTool{
+    private StringBuilder result = new StringBuilder();
 
 
 
-    public void run() {
+
+   /* public void run() {
         System.out.print("Enter domain or IP: ");
         String input = scanner.nextLine().trim();
 
@@ -37,7 +40,7 @@ public class DnsLookup {
         } else {
             System.err.println("Invalid domain or IP address!");
         }
-    }
+    }*/
     private boolean isIPAddress(String input) {
 
         if (input.contains(":")) {
@@ -77,20 +80,29 @@ public class DnsLookup {
             String resolvedIP = address.getHostAddress();
 
             if (hostname.equalsIgnoreCase(resolvedIP)) {
-                System.out.println("[ REVERSE DNS ]");
-                System.out.println("IP: " + resolvedIP);
-                System.out.println("No PTR record found.");
+                //System.out.println("[ REVERSE DNS ]");
+                result.append("[ REVERSE DNS ]");
+               // System.out.println("IP: " + resolvedIP);
+                result.append("IP: ").append(resolvedIP);
+                //System.out.println("No PTR record found.");
+                result.append("No PTR record found.");
                 return;
             }
 
-            System.out.println("\n[ REVERSE DNS ]");
-            System.out.println("IP: " + resolvedIP);
-            System.out.println("Hostname: " + hostname);
+            //System.out.println("\n[ REVERSE DNS ]");
+            result.append("\n[ REVERSE DNS ]\n");
+            //System.out.println("IP: " + resolvedIP);
+            result.append("IP: ").append(resolvedIP).append("\n");
+            //System.out.println("Hostname: " + hostname);
+            result.append("Hostname: ").append(hostname).append("\n");
 
         } catch (UnknownHostException e) {
-            System.err.println("Reverse DNS lookup failed: " + e.getMessage());
+            result.append("Reverse DNS lookup failed: ")
+                    .append(e.getMessage())
+                    .append("\n");
         }
     }
+
     private boolean isValidDomain(String domain){
 
         if(domain.isEmpty()){
@@ -101,12 +113,15 @@ public class DnsLookup {
         );
     }
     private void displayResults(InetAddress[] addresses){
-        System.out.println("[ IP ADRESSES ]");
+        //System.out.println("[ IP ADRESSES ]");
+        result.append("[ IP ADRESSES ]\n");
         for(InetAddress address : addresses){
             if(address.getAddress().length == 4){
-                System.out.println("IPv4: " + address.getHostAddress());
+                //System.out.println("IPv4: " + address.getHostAddress());
+                result.append("IPv4: ").append(address.getHostAddress()).append("\n");
             } else if (address.getAddress().length == 16) {
-                System.out.println("IPv6: " + address.getHostAddress());
+                //System.out.println("IPv6: " + address.getHostAddress());
+                result.append("IPv6: ").append(address.getHostAddress()).append("\n");
             }
 
 
@@ -119,14 +134,15 @@ public class DnsLookup {
             Record[] records = lookup.run();
             if(lookup.getResult()==Lookup.SUCCESSFUL){
                 if(records!=null){
-                    System.out.println("\n\n[ MX RECORDS ] ");
+                   // System.out.println("\n\n[ MX RECORDS ] ");
+                    result.append("\n\n[ MX RECORDS ]\n ");
 
                     for(Record record:records){
                         if(record instanceof MXRecord mx){
                             int priority = mx.getPriority();
                             String target = mx.getTarget().toString();
-                            System.out.println("Priority: " + priority + " | Mail server: " + target);
-
+                           // System.out.println("Priority: " + priority + " | Mail server: " + target);
+                            result.append("Priority: " + priority + " | Mail server: " + target).append("\n");
                         }
                     }
 
@@ -134,7 +150,9 @@ public class DnsLookup {
 
             }
         } catch (TextParseException e) {
-            System.err.println("Invalid DNS query: " + e.getMessage());
+            result.append("Invalid DNS query: ")
+                    .append(e.getMessage())
+                    .append("\n");
         }
 
     }
@@ -146,11 +164,13 @@ public class DnsLookup {
             Record[] records = lookup.run();
             if(lookup.getResult()==Lookup.SUCCESSFUL){
                 if(records!=null){
-                    System.out.println("\n\n[ NS RECORDS ]");
+                    //System.out.println("\n\n[ NS RECORDS ]");
+                    result.append("\n\n[ NS RECORDS ]");
                     for(Record record:records){
                         if(record instanceof NSRecord ns){
                             String target = ns.getTarget().toString();
-                            System.out.println("Name server: " + target);
+                            //System.out.println("Name server: " + target);
+                            result.append("Name server: ").append(target).append("\n");
                         }
 
 
@@ -159,8 +179,56 @@ public class DnsLookup {
 
             }
         } catch (TextParseException e) {
-            System.err.println("Invalid DNS query: " + e.getMessage());
+            result.append("Invalid DNS query: ")
+                    .append(e.getMessage())
+                    .append("\n");
         }
 
+    }
+
+    @Override
+    public String getName() {
+        return "DNS Lookup";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Resolve domains and retrieve DNS records.";
+    }
+
+    @Override
+    public String getInputLabel() {
+        return "Enter domain or IP address:";
+    }
+
+    @Override
+    public String execute(String input) {
+        result.setLength(0);
+
+        if (input == null || input.trim().isEmpty()) {
+            return "Error: Input cannot be empty.";
+        }
+
+        input = input.trim();
+        if (isIPAddress(input)) {
+            result.append("Detected IP address.\n");
+            lookupReverseDNS(input);
+
+        } else if (isValidDomain(input)) {
+            result.append("Detected domain.\n");
+            try {
+                InetAddress[] addresses = InetAddress.getAllByName(input);
+                displayResults(addresses);
+
+            } catch (UnknownHostException e) {
+                result.append("Could not resolve domain: ").append(input).append("\n");
+            }
+            lookupMX(input);
+            lookupNS(input);
+
+        } else {
+            result.append("Invalid domain or IP address!\n");
+        }
+        return result.toString();
     }
 }

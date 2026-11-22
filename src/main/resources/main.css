@@ -149,3 +149,48 @@
     -fx-alignment: CENTER_LEFT;
     -fx-spacing: 10px;
 }
+/* OSINT VIEW */
+.osint-view {
+    -fx-background-color: #17191D;
+    -fx-padding: 30px;
+    -fx-spacing: 20px;
+}
+
+.osint-title {
+    -fx-text-fill: #E5E7EB;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.osint-subtitle {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 14px;
+}
+
+.osint-grid {
+    -fx-hgap: 20px;
+    -fx-vgap: 20px;
+}
+
+.osint-card {
+    -fx-background-color: #30343B;
+    -fx-background-radius: 10px;
+    -fx-padding: 20px;
+    -fx-spacing: 10px;
+}
+
+.osint-card-title {
+    -fx-text-fill: #E5E7EB;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.osint-card-description {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 12px;
+}
+
+.osint-card-action {
+    -fx-text-fill: #60A5FA;
+    -fx-font-size: 12px;
+}
