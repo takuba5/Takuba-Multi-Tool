@@ -1,6 +1,8 @@
 
 package pl.takuba.modules.osint.tools;
 
+import pl.takuba.modules.osint.OsintTool;
+
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -8,11 +10,9 @@ import java.net.http.HttpResponse;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Map;
-import java.util.Scanner;
 
-public class PeopleUsernameLookup {
 
-    private final Scanner scanner = new Scanner(System.in);
+public class PeopleUsernameLookup implements OsintTool {
 
     private final HttpClient httpClient = HttpClient.newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)
@@ -20,20 +20,37 @@ public class PeopleUsernameLookup {
             .build();
 
     private Map<String, String> platforms;
-    public void run() {
 
-        System.out.print("Enter Username: ");
-        String username = scanner.nextLine().trim();
+
+    @Override
+    public String getName() {
+        return "People Username Lookup";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Search for publicly accessible profile URLs across multiple platforms.";
+    }
+
+    @Override
+    public String getInputLabel() {
+        return "Enter username:";
+    }
+
+    @Override
+    public String execute(String input) {
+        StringBuilder result = new StringBuilder();
+
+        String username = input.trim();
         username = username.replaceFirst("^@", "");
 
         if (username.isEmpty() ||
                 !username.matches("[A-Za-z0-9_.-]{1,64}")) {
 
-            System.out.println("# Enter a valid username (letters, digits, dot, underscore, hyphen)");
-            return;
+            result.append("# Enter a valid username (letters, digits, dot, underscore, hyphen)");
+            return  result.toString();
         }
-
-        System.out.println("\n[+] Public username footprint: " + username);
+        result.append("\n[+] Public username footprint: " + username+"\n");
 
         platforms = Map.ofEntries(
                 Map.entry("GitHub", "https://github.com/"),
@@ -53,8 +70,8 @@ public class PeopleUsernameLookup {
                 Map.entry("GitLab", "https://gitlab.com/"),
                 Map.entry("Codeberg", "https://codeberg.org/")
         );
-        int found = 0;
-        System.out.println("\n=== USERNAME LOOKUP ===");
+        int reachable = 0;
+        result.append("\n=== USERNAME LOOKUP ===\n");
 
         for (Map.Entry<String, String> platform : platforms.entrySet()) {
             String name = platform.getKey();
@@ -73,36 +90,41 @@ public class PeopleUsernameLookup {
                 );
                 int status = response.statusCode();
                 if (status < 400) {
-                    found++;
-                    System.out.println("[+] " + name +
-                           ": reachable (" + status + ") — " + url);
+                    reachable++;
+
+                    result.append("[+] ").append(name).append(": reachable (").append(status).append(") — ").append(url).append("\n");
                 } else if (status == 404) {
-                    System.out.println("    " + name + ": not found");
+
+                    result.append("    " + name + ": not reachable\n");
                 } else if (status == 401 || status == 403 || status == 429) {
-                    System.out.println("    " + name +
-                            ": restricted/rate-limited (HTTP " + status + ")");
+
+
+                    result.append("    " + name +
+                            ": restricted/rate-limited (HTTP " + status + ")\n");
                 } else {
-                    System.out.println("    " + name + ": HTTP " + status);
+
+                    result.append("    " + name + ": HTTP " + status).append("\n");
                 }
             } catch (IOException e) {
-                System.out.println("    " + name +
-                        ": unavailable (" + e.getClass().getSimpleName() + ")");
+                result.append("    " + name +
+                        ": unavailable (" + e.getClass().getSimpleName() + ")\n");
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                System.out.println("    Request interrupted.");
-                return;
+
+                result.append("    Request interrupted.\n");
+                return result.toString();
             } catch (IllegalArgumentException e) {
-                System.out.println("    " + name + ": invalid URL");}
+                result.append("    " + name + ": invalid URL");
+            }
 
         }
-        System.out.println("\n=== SUMMARY ===");
-        System.out.println(
-                "# reachable profile URLs: " +
-                        found + "/" + platforms.size()
-        );
 
-        System.out.println(
-                "# A reachable URL is not proof that the account belongs to a specific person."
-        );
+        result.append("\n=== SUMMARY ===\n");
+        result.append("# reachable profile URLs: ").append(reachable).append("/").append(platforms.size()+"\n");
+
+        result.append("\n# A reachable URL is not proof that the account belongs to a specific person." );
+
+
+        return  result.toString();
     }
 }

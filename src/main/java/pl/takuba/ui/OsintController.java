@@ -9,6 +9,8 @@ import javafx.scene.layout.VBox;
 import pl.takuba.modules.osint.tools.DnsLookup;
 import pl.takuba.modules.osint.tools.HTTPHeaderChecker;
 import pl.takuba.modules.osint.tools.IPLookup;
+import pl.takuba.modules.osint.tools.PeopleUsernameLookup;
+
 public class OsintController {
     @FXML
     private VBox osintRoot;
@@ -48,5 +50,16 @@ public class OsintController {
         controller.setTool(new HTTPHeaderChecker());
         StackPane stackPane = (StackPane) osintRoot.getParent();
         stackPane.getChildren().setAll(root);
+     }
+     @FXML
+    private void openPeopleUsernameLookup() throws Exception{
+         FXMLLoader loader = new FXMLLoader(getClass().getResource("/osint-tool-view.fxml"));
+
+         Parent root = loader.load();
+         OsintToolController controller = loader.getController();
+         controller.setTool(new PeopleUsernameLookup());
+         StackPane stackPane = (StackPane) osintRoot.getParent();
+         stackPane.getChildren().setAll(root);
+
      }
 }

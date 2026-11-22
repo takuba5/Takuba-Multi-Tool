@@ -35,7 +35,7 @@ public class OsintMenu {
             case "1":
                 System.out.println(" Username Lookup selected");
                 PeopleUsernameLookup peopleUsernameLookup = new PeopleUsernameLookup();
-                peopleUsernameLookup.run();
+
                 return true;
             case "2":
                 System.out.println("HTTP Header Checker selected");
@@ -57,7 +57,7 @@ public class OsintMenu {
             case "5":
                 System.out.println("RDAP Lookup selected");
                 RdapLookup rdapLookup = new RdapLookup();
-                rdapLookup.run();
+
                 return true;
 
 
