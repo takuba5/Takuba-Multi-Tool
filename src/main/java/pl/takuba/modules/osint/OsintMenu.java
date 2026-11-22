@@ -52,7 +52,7 @@ public class OsintMenu {
             case "4":
                 System.out.println("IP Lookup selected ");
                 IPLookup ipLookup = new IPLookup();
-                ipLookup.run();
+               // ipLookup.run();
                 return true;
 
             case "5":

@@ -7,6 +7,7 @@ import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import pl.takuba.modules.osint.tools.DnsLookup;
+import pl.takuba.modules.osint.tools.IPLookup;
 public class OsintController {
     @FXML
     private VBox osintRoot;
@@ -26,7 +27,15 @@ public class OsintController {
     }
 
     @FXML
-    private void openIpLookup() {
-        System.out.println("IP Lookup clicked");
+    private void openIpLookup() throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/osint-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        OsintToolController controller = loader.getController();
+        controller.setTool(new IPLookup());
+
+        StackPane contentArea = (StackPane) osintRoot.getParent();
+        contentArea.getChildren().setAll(root);
     }
 }
