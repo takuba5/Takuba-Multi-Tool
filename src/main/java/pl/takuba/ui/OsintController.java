@@ -6,10 +6,7 @@ import javafx.scene.Parent;
 
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import pl.takuba.modules.osint.tools.DnsLookup;
-import pl.takuba.modules.osint.tools.HTTPHeaderChecker;
-import pl.takuba.modules.osint.tools.IPLookup;
-import pl.takuba.modules.osint.tools.PeopleUsernameLookup;
+import pl.takuba.modules.osint.tools.*;
 
 public class OsintController {
     @FXML
@@ -62,4 +59,14 @@ public class OsintController {
          stackPane.getChildren().setAll(root);
 
      }
+    @FXML
+    private void openRDAPLookup() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/osint-tool-view.fxml"));
+
+        Parent root = loader.load();
+        OsintToolController controller = loader.getController();
+        controller.setTool(new RdapLookup());
+        StackPane stackPane = (StackPane) osintRoot.getParent();
+        stackPane.getChildren().setAll(root);
+    }
 }

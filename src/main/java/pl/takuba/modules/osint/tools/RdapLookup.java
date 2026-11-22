@@ -4,22 +4,55 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Scanner;
+
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-public class RdapLookup {
-    private final Scanner scanner = new Scanner(System.in);
+import pl.takuba.modules.osint.OsintTool;
+
+public class RdapLookup implements OsintTool {
+
     private final HttpClient httpClient = HttpClient.newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public void run(){
 
-        System.out.println("Enter domain: ");
-        String domain = scanner.nextLine().trim();
+
+    private boolean isValidDomain(String domain){
+
+        if(domain.isEmpty()){
+            return false;
+        }
+        return domain.matches(
+                "^(?=.{1,253}$)([a-zA-Z0-9]+([a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}$"
+        );
+    }
+
+
+
+    @Override
+    public String getName() {
+        return "RDAP Lookup";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Retrieve public domain registration information using RDAP.";
+    }
+
+    @Override
+    public String getInputLabel() {
+        return "Enter domain:";
+    }
+
+    @Override
+    public String execute(String input) {
+        StringBuilder result = new StringBuilder();
+
+
+        String domain = input.trim();
         if(isValidDomain(domain)){
             String url = "https://rdap.org/domain/" + domain;
 
@@ -62,33 +95,39 @@ public class RdapLookup {
                             }
                         }
                     }
-                    System.out.println("\n========== RDAP REPORT ==========");
-                    System.out.println("Domain: " + root.path("ldhName").asText("Unknown"));
-                    System.out.println("Handle: " + root.path("handle").asText("Unknown"));
 
-                    System.out.println("\n=== DOMAIN DATES ===");
-                    System.out.println("Registration: " + registrationDate);
-                    System.out.println("Expiration: " + expirationDate);
-                    System.out.println("Last updated: " + lastUpdated);
+                    result.append("\n========== RDAP REPORT ==========\n");
+
+                    result.append("Domain: " + root.path("ldhName").asText("Unknown")+"\n");
 
 
-                   JsonNode statuses = root.path("status");
-                    System.out.println("\n=== NAMESERVERS ===");
+                    result.append("Handle: " + root.path("handle").asText("Unknown")+"\n");
+
+
+                    result.append("\n=== DOMAIN DATES ===\n");
+                    result.append("Registration: " + registrationDate).append("\n");
+                    result.append("Expiration: " + expirationDate).append("\n");
+                    result.append("Last updated: " + lastUpdated).append("\n");
+
+
+                    JsonNode statuses = root.path("status");
+                    result.append("\n=== NAMESERVERS ===\n");
+
                     JsonNode nameservers = root.path("nameservers");
                     if (nameservers.isArray() && !nameservers.isEmpty()) {
                         for (JsonNode ns : nameservers) {
-                            System.out.println("- " + ns.path("ldhName").asText("Unknown"));
+                            result.append("- " + ns.path("ldhName").asText("Unknown")).append("\n");
                         }
                     } else {
-                        System.out.println("No nameservers found.");
+                        result.append("No nameservers found.\n");
                     }
-                    System.out.println("\n=== DOMAIN STATUS ===");
+                    result.append("\n=== DOMAIN STATUS ===\n");
                     if(statuses.isArray() && !statuses.isEmpty()){
                         for(JsonNode status:statuses){
-                            System.out.println("- " + status.asText());
+                            result.append("- " + status.asText()).append("\n");
                         }
                     }else {
-                        System.out.println("No domain status information found.");
+                        result.append("No domain status information found.\n");
                     }
                 } catch (JsonProcessingException e) {
                     throw new RuntimeException(e);
@@ -96,23 +135,14 @@ public class RdapLookup {
 
 
             }else {
-                System.out.println("Error: " + response.statusCode());
+                result.append("Error: " + response.statusCode()).append("\n");
             }
 
         }else {
-            System.err.println("Invalid domain !");
+            result.append("Invalid domain !\n");
         }
 
 
-    }
-
-    private boolean isValidDomain(String domain){
-
-        if(domain.isEmpty()){
-            return false;
-        }
-        return domain.matches(
-                "^(?=.{1,253}$)([a-zA-Z0-9]+([a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}$"
-        );
+        return result.toString();
     }
 }
