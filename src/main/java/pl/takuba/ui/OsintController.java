@@ -69,4 +69,14 @@ public class OsintController {
         StackPane stackPane = (StackPane) osintRoot.getParent();
         stackPane.getChildren().setAll(root);
     }
+    @FXML
+    private void openRobotsTxtChecker() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/osint-tool-view.fxml"));
+
+        Parent root = loader.load();
+        OsintToolController controller = loader.getController();
+        controller.setTool(new RobotsTxtChecker());
+        StackPane stackPane = (StackPane) osintRoot.getParent();
+        stackPane.getChildren().setAll(root);
+    }
 }
