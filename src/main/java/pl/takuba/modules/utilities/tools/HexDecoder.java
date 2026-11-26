@@ -24,6 +24,9 @@ public class HexDecoder implements UtilitiesTool {
 
     @Override
     public String execute(String input) {
+        if (input == null || input.isEmpty()) {
+            return "Input cannot be empty.";
+        }
         HexFormat hexFormat = HexFormat.of();
         byte[] bytes = hexFormat.parseHex(input);
 

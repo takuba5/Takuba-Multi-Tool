@@ -90,6 +90,16 @@
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
                         </VBox>
+                        <VBox fx:id="JsonFormatter" onMouseClicked="#openJsonFormatter" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="osint-card-title" text="Json Formatter" />
+                                <Label styleClass="osint-card-description" text="Validates and formats JSON string with proper indentation." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
                     </children>
                 </GridPane>
             </content>

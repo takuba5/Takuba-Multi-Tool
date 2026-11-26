@@ -24,6 +24,9 @@ public class HexEncoder implements UtilitiesTool {
 
     @Override
     public String execute(String input) {
+        if (input == null || input.isEmpty()) {
+            return "Input cannot be empty.";
+        }
         HexFormat hex = HexFormat.of();
         return hex.formatHex(input.getBytes(StandardCharsets.UTF_8));
     }

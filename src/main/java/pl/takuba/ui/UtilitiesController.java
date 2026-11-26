@@ -97,4 +97,16 @@ public class UtilitiesController {
         StackPane contentArea = (StackPane) utilitiesRoot.getParent();
         contentArea.getChildren().setAll(root);
     }
+    @FXML
+    private void openJsonFormatter() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new JsonFormatter());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
 }
