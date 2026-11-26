@@ -24,6 +24,8 @@ public class MainController {
     private Button localButton;
     @FXML
     private Button settingsButton;
+    @FXML
+    private Button utilitiesButton;
 
     @FXML
     private void initialize(){
@@ -57,11 +59,18 @@ public class MainController {
         showView("Settings");
         setActiveButton(settingsButton);
     }
+    @FXML
+    private void showUtilites(ActionEvent event){
+        showView("Utilities");
+        setActiveButton(utilitiesButton);
+
+    }
     private void showView(String viewName) {
         try {
             String path = switch (viewName) {
                 case "Dashboard" -> "/dashboard.fxml";
                 case "OSINT" -> "/osint-view.fxml";
+                case "Utilities" -> "/utilities-view.fxml";
 
                 default -> null;
             };
@@ -80,7 +89,7 @@ public class MainController {
 
 
     private void setActiveButton(Button activeButton){
-        Button[] buttons = {dashboardButton, osintButton, networkingButton,localButton, settingsButton};
+        Button[] buttons = {dashboardButton, osintButton, networkingButton,utilitiesButton, localButton, settingsButton};
 
         for(Button button: buttons){
              button.getStyleClass().remove("nav-button-active");
@@ -90,6 +99,7 @@ public class MainController {
 
 
     }
+
 
 
 

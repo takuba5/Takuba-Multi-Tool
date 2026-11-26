@@ -1,4 +1,4 @@
-package pl.takuba.modules.osint;
+/*package pl.takuba.modules.osint;
 
 import pl.takuba.modules.osint.tools.*;
 
@@ -76,4 +76,4 @@ public class OsintMenu {
 
 
     }
-
+*/

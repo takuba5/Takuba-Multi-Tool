@@ -1,0 +1,76 @@
+package pl.takuba.ui;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import pl.takuba.modules.osint.tools.DnsLookup;
+import pl.takuba.modules.utilities.tools.*;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.layout.StackPane;
+import java.io.IOException;
+
+
+public class UtilitiesController {
+    @FXML
+    private VBox utilitiesRoot;
+    private StackPane contentArea;
+
+    @FXML
+    private void openPasswordStrengthChecker() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new PasswordStrengthChecker());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+
+
+    public void setContentArea(StackPane contentArea) {
+        this.contentArea = contentArea;
+    }
+
+    @FXML
+    private void openBase64Encoder()throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new Base64Encoder());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+    @FXML
+    private void openBase64Decoder() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new Base64Decoder());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+
+    }
+    @FXML
+    private void openSHA256HashGenerator() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new SHA256HashGenerator());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+}

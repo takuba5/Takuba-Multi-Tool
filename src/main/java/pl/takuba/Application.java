@@ -1,7 +1,6 @@
 package pl.takuba;
 
 import javafx.stage.Stage;
-import pl.takuba.modules.osint.OsintMenu;
 
 import java.util.Scanner;
 import javafx.fxml.FXMLLoader;
@@ -13,7 +12,7 @@ public class Application extends javafx.application.Application{
 
 
 
-    public void menu(){
+   /* public void menu(){
         System.out.println("====================================");
         System.out.println("         TAKUBA MULTI TOOL          ");
         System.out.println("====================================");
@@ -24,8 +23,8 @@ public class Application extends javafx.application.Application{
         }
 
     }
-
-    private boolean choice(){
+*/
+  /*  private boolean choice(){
 
         System.out.println("[1] OSINT");
         System.out.println("[2] NETWORKING");
@@ -41,8 +40,8 @@ public class Application extends javafx.application.Application{
         switch (choice){
             case "1":
                 System.out.println("OSINT selected");
-                OsintMenu osintMenu = new OsintMenu();
-                osintMenu.menu();
+               // OsintMenu osintMenu = new OsintMenu();
+               // osintMenu.menu();
 
                 return true;
 
@@ -70,7 +69,7 @@ public class Application extends javafx.application.Application{
 
         }
 
-    }
+    }*/
 
     @Override
     public void start(Stage stage) throws Exception {
