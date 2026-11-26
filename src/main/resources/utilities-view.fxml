@@ -100,6 +100,56 @@
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
                         </VBox>
+                        <VBox fx:id="CustomIdGenerator" onMouseClicked="#openCustomIdGenerator" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="osint-card-title" text="Random ID Generator" />
+                                <Label styleClass="osint-card-description" text="Generates a cryptographically secure random ID of a specified length." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+                        <VBox fx:id="TextStatisticsTool" onMouseClicked="#openTextStatisticsTool" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="osint-card-title" text="Char / Word Counter" />
+                                <Label styleClass="osint-card-description" text="Counts characters (with and without spaces), words, and lines in the provided text." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+                        <VBox fx:id="ReverseString" onMouseClicked="#openReverseString" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="osint-card-title" text="Reverse String" />
+                                <Label styleClass="osint-card-description" text="Reverses the characters of the provided text." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+                        <VBox fx:id="BinaryEncoder" onMouseClicked="#openBinaryEncoder" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="osint-card-title" text="Binary Encoder" />
+                                <Label styleClass="osint-card-description" text="Converts plain text into 8-bit binary representation (UTF-8)." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+                        <VBox fx:id="BinaryDecoder" onMouseClicked="#openBinaryDecoder" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="osint-card-title" text="Binary Decoder" />
+                                <Label styleClass="osint-card-description" text="Converts 8-bit binary representation back into plain text (UTF-8)." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
                     </children>
                 </GridPane>
             </content>

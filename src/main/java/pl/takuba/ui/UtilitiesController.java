@@ -109,4 +109,66 @@ public class UtilitiesController {
         StackPane contentArea = (StackPane) utilitiesRoot.getParent();
         contentArea.getChildren().setAll(root);
     }
+
+    @FXML
+    private void openCustomIdGenerator() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new CustomIdGenerator());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+    @FXML
+    private void openTextStatisticsTool() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new TextStatisticsTool());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+    @FXML
+    private void openReverseString() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new ReverseString());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+    @FXML
+    private void openBinaryEncoder() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new BinaryEncoder());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+
+    @FXML
+    private void openBinaryDecoder() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new BinaryDecoder());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
 }
