@@ -60,13 +60,33 @@
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
                         </VBox>
-                        <VBox fx:id="SHA256HashGenerator" onMouseClicked="#openSHA256HashGenerator" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <VBox fx:id="SHA256HashGenerator" onMouseClicked="#openSHA256HashGenerator" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
                             <padding>
                                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                             </padding>
                             <children>
                                 <Label styleClass="osint-card-title" text="SHA-256 Hash Generator" />
                                 <Label styleClass="osint-card-description" text="Generates a SHA-256 cryptographic hash from the provided text." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+                        <VBox fx:id="HexEncoder" onMouseClicked="#openHexEncoder" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="osint-card-title" text="Hex Encoder" />
+                                <Label styleClass="osint-card-description" text="Converts text into its hexadecimal representation using UTF-8 encoding." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+                        <VBox fx:id="HexDecoder" onMouseClicked="#openHexDecoder" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label styleClass="osint-card-title" text="Hex Decoder" />
+                                <Label styleClass="osint-card-description" text="Decodes hexadecimal data into readable text using UTF-8 encoding." />
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
                         </VBox>

@@ -73,4 +73,28 @@ public class UtilitiesController {
         StackPane contentArea = (StackPane) utilitiesRoot.getParent();
         contentArea.getChildren().setAll(root);
     }
+    @FXML
+    private void openHexEncoder() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new HexEncoder());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+    @FXML
+    private void openHexDecoder() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/utilities-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        UtilitesToolController controller = loader.getController();
+        controller.setTool(new HexDecoder());
+
+        StackPane contentArea = (StackPane) utilitiesRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
 }
