@@ -1,169 +1,240 @@
 
-/* Main application */
+/* =====================================================
+   TAKUBA MULTI TOOL
+   Hacker Terminal - Neon Cyan Theme
+   ===================================================== */
+
+
+/* =========================
+   GLOBAL APPLICATION
+   ========================= */
 
 .root {
-    -fx-background-color: #17191D;
-    -fx-font-family: "Segoe UI";
+    -fx-background-color: #090D12;
+    -fx-font-family: "Consolas";
+    -fx-text-fill: #D5E4EC;
 }
 
-/* Top bar */
+.label {
+    -fx-text-fill: #D5E4EC;
+}
+
+.separator *.line {
+    -fx-border-color: #1D303A;
+    -fx-border-width: 1px 0 0 0;
+}
+
+
+/* =========================
+   TOP BAR
+   ========================= */
 
 .top-bar {
-    -fx-background-color: #22252B;
+    -fx-background-color: #0D141B;
     -fx-padding: 12px 20px;
     -fx-alignment: CENTER_LEFT;
+    -fx-border-color: #18313B;
+    -fx-border-width: 0 0 1px 0;
 }
 
-/* Sidebar */
+
+/* =========================
+   SIDEBAR
+   ========================= */
 
 .sidebar {
-    -fx-background-color: #22252B;
+    -fx-background-color: #0D141B;
     -fx-padding: 20px 12px;
     -fx-spacing: 10px;
+    -fx-pref-width: 190px;
+    -fx-min-width: 190px;
 }
 
-/* Navigation buttons */
+/* =========================
+   NAVIGATION BUTTONS
+   ========================= */
 
 .nav-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #B8BDC7;
+    -fx-text-fill: #8297A5;
     -fx-font-size: 13px;
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 10px 14px;
-    -fx-background-radius: 7px;
+    -fx-background-radius: 6px;
     -fx-cursor: hand;
+    -fx-pref-width: 166px;
+    -fx-min-width: 166px;
 }
 
 .nav-button:hover {
-    -fx-background-color: #30343B;
-    -fx-text-fill: white;
+    -fx-background-color: #13232C;
+    -fx-text-fill: #42D9F5;
 }
-
-/* Active navigation */
 
 .nav-button-active {
-    -fx-background-color: #303B4C;
-    -fx-text-fill: #60A5FA;
+    -fx-background-color: #102A35;
+    -fx-text-fill: #42D9F5;
+    -fx-border-color: #20BBD8;
+    -fx-border-width: 0 0 0 3px;
 }
 
-/* Main content */
+
+/* =========================
+   MAIN CONTENT
+   ========================= */
 
 .content-area {
-    -fx-background-color: #17191D;
+    -fx-background-color: #090D12;
     -fx-padding: 25px;
 }
 
-/* Status bar */
+
+/* =========================
+   STATUS BAR
+   ========================= */
 
 .status-bar {
-    -fx-background-color: #22252B;
+    -fx-background-color: #0D141B;
     -fx-padding: 8px 15px;
+    -fx-border-color: #18313B;
+    -fx-border-width: 1px 0 0 0;
 }
 
 .status-text {
-    -fx-text-fill: #8B929E;
+    -fx-text-fill: #718795;
     -fx-font-size: 11px;
+    -fx-font-family: "Consolas";
 }
-/* =========================
+
+
+/* =====================================================
    DASHBOARD
-   ========================= */
+   ===================================================== */
 
 .dashboard {
-    -fx-background-color: #17191D;
+    -fx-background-color: #090D12;
     -fx-padding: 30px;
     -fx-spacing: 20px;
 }
 
 .dashboard-title {
-    -fx-text-fill: #E5E7EB;
+    -fx-text-fill: #42D9F5;
     -fx-font-size: 28px;
+    -fx-font-family: "Consolas";
     -fx-font-weight: bold;
 }
 
 .dashboard-subtitle {
-    -fx-text-fill: #9CA3AF;
+    -fx-text-fill: #8297A5;
     -fx-font-size: 14px;
-}/* Dashboard cards */
+}
 
- .dashboard-cards {
-     -fx-spacing: 20px;
- }
 
- .dashboard-card {
-     -fx-background-color: #30343B;
-     -fx-background-radius: 10px;
-     -fx-padding: 20px;
-     -fx-spacing: 10px;
-     -fx-pref-width: 300px;
- }
+/* =========================
+   DASHBOARD CARDS
+   ========================= */
 
- .dashboard-card-title {
-     -fx-text-fill: #E5E7EB;
-     -fx-font-size: 18px;
-     -fx-font-weight: bold;
- }
+.dashboard-cards {
+    -fx-spacing: 20px;
+}
 
- .dashboard-card-number {
-     -fx-text-fill: #60A5FA;
-     -fx-font-size: 30px;
-     -fx-font-weight: bold;
- }
+.dashboard-card {
+    -fx-background-color: #101922;
+    -fx-background-radius: 8px;
+    -fx-border-color: #1D3541;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 20px;
+    -fx-spacing: 10px;
+    -fx-pref-width: 300px;
+}
 
- .dashboard-card-description {
-     -fx-text-fill: #9CA3AF;
-     -fx-font-size: 12px;
- }
- /* Dashboard Quick Access */
+.dashboard-card:hover {
+    -fx-background-color: #13212C;
+    -fx-border-color: #268BA3;
+}
 
- .dashboard-section-title {
-     -fx-text-fill: #E5E7EB;
-     -fx-font-size: 20px;
-     -fx-font-weight: bold;
- }
+.dashboard-card-title {
+    -fx-text-fill: #C6D9E3;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
 
- .quick-access {
-     -fx-spacing: 12px;
- }
+.dashboard-card-number {
+    -fx-text-fill: #42D9F5;
+    -fx-font-size: 30px;
+    -fx-font-family: "Consolas";
+    -fx-font-weight: bold;
+}
+
+.dashboard-card-description {
+    -fx-text-fill: #8297A5;
+    -fx-font-size: 12px;
+}
+
+
+/* =========================
+   DASHBOARD QUICK ACCESS
+   ========================= */
+
+.dashboard-section-title {
+    -fx-text-fill: #42D9F5;
+    -fx-font-size: 20px;
+    -fx-font-family: "Consolas";
+    -fx-font-weight: bold;
+}
+
+.quick-access {
+    -fx-spacing: 12px;
+}
 
 .quick-access-item {
-    -fx-background-color: #30343B;
+    -fx-background-color: #101922;
     -fx-background-radius: 8px;
+    -fx-border-color: #1D3541;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
     -fx-padding: 15px;
     -fx-spacing: 10px;
     -fx-alignment: CENTER_LEFT;
 }
 
+.quick-access-item:hover {
+    -fx-background-color: #13212C;
+    -fx-border-color: #268BA3;
+}
+
 .quick-access-name {
-    -fx-text-fill: #E5E7EB;
+    -fx-text-fill: #C6D9E3;
     -fx-font-size: 14px;
 }
 
 .quick-access-status {
-    -fx-text-fill: #60A5FA;
+    -fx-text-fill: #42D9F5;
     -fx-font-size: 12px;
+    -fx-font-family: "Consolas";
 }
-.quick-access-item {
-    -fx-background-color: #30343B;
-    -fx-background-radius: 8px;
-    -fx-padding: 15px;
-    -fx-alignment: CENTER_LEFT;
-    -fx-spacing: 10px;
-}
-/* OSINT VIEW */
+
+
+/* =====================================================
+   OSINT VIEW
+   ===================================================== */
+
 .osint-view {
-    -fx-background-color: #17191D;
+    -fx-background-color: #090D12;
     -fx-padding: 30px;
     -fx-spacing: 20px;
 }
 
 .osint-title {
-    -fx-text-fill: #E5E7EB;
+    -fx-text-fill: #42D9F5;
     -fx-font-size: 28px;
+    -fx-font-family: "Consolas";
     -fx-font-weight: bold;
 }
 
 .osint-subtitle {
-    -fx-text-fill: #9CA3AF;
+    -fx-text-fill: #8297A5;
     -fx-font-size: 14px;
 }
 
@@ -172,25 +243,154 @@
     -fx-vgap: 20px;
 }
 
+
+/* =========================
+   OSINT CARDS
+   ========================= */
+
 .osint-card {
-    -fx-background-color: #30343B;
-    -fx-background-radius: 10px;
+    -fx-background-color: #101922;
+    -fx-background-radius: 8px;
+    -fx-border-color: #1D3541;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
     -fx-padding: 20px;
     -fx-spacing: 10px;
 }
 
+.osint-card:hover {
+    -fx-background-color: #13212C;
+    -fx-border-color: #268BA3;
+}
+
 .osint-card-title {
-    -fx-text-fill: #E5E7EB;
+    -fx-text-fill: #C6D9E3;
     -fx-font-size: 18px;
     -fx-font-weight: bold;
 }
 
 .osint-card-description {
-    -fx-text-fill: #9CA3AF;
+    -fx-text-fill: #8297A5;
     -fx-font-size: 12px;
 }
 
 .osint-card-action {
-    -fx-text-fill: #60A5FA;
+    -fx-text-fill: #42D9F5;
     -fx-font-size: 12px;
+    -fx-font-family: "Consolas";
+}
+
+
+/* =====================================================
+   FORM CONTROLS
+   ===================================================== */
+
+/* Text fields */
+
+.text-field {
+    -fx-background-color: #0D161E;
+    -fx-text-fill: #D5E4EC;
+    -fx-prompt-text-fill: #607583;
+    -fx-border-color: #24404D;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px;
+    -fx-font-family: "Consolas";
+}
+
+.text-field:focused {
+    -fx-border-color: #42D9F5;
+}
+
+
+/* Password fields */
+
+.password-field {
+    -fx-background-color: #0D161E;
+    -fx-text-fill: #D5E4EC;
+    -fx-prompt-text-fill: #607583;
+    -fx-border-color: #24404D;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px;
+}
+
+
+/* Text areas */
+
+.text-area {
+    -fx-control-inner-background: #0D161E;
+    -fx-text-fill: #D5E4EC;
+    -fx-prompt-text-fill: #607583;
+    -fx-highlight-fill: #15566A;
+    -fx-highlight-text-fill: white;
+    -fx-border-color: #24404D;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-font-family: "Consolas";
+}
+
+.text-area .content {
+    -fx-background-color: #0D161E;
+}
+
+
+/* Buttons */
+
+.button {
+    -fx-background-color: #103440;
+    -fx-text-fill: #42D9F5;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #23778B;
+    -fx-padding: 9px 16px;
+    -fx-font-family: "Consolas";
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #164958;
+    -fx-border-color: #42D9F5;
+}
+
+.button:pressed {
+    -fx-background-color: #0B2832;
+}
+
+
+/* =========================
+   SCROLLBARS
+   ========================= */
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: #090D12;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #24404D;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #268BA3;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #0D141B;
+}
+
+
+/* =========================
+   SCROLLPANE
+   ========================= */
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: #090D12;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #090D12;
 }
