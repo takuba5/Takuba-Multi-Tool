@@ -42,6 +42,18 @@
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
                         </VBox>
+                        <VBox fx:id="HTTPReachabilityChecker" onMouseClicked="#openHTTPReachabilityChecker" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+
+                            <children>
+                                <Label styleClass="osint-card-title" text="HTTP Reachability Checker" />
+                                <Label styleClass="osint-card-description" text="Checks if an HTTP or HTTPS URL is reachable and measures response time." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
 
                     </children>
                 </GridPane>

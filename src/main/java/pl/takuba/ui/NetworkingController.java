@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import pl.takuba.modules.networking.tools.HTTPReachabilityChecker;
 import pl.takuba.modules.networking.tools.LocalNetworkInfo;
 import pl.takuba.modules.utilities.tools.ReverseString;
 
@@ -22,6 +23,18 @@ public class NetworkingController {
 
         NetworkingToolController controller = loader.getController();
         controller.setTool(new LocalNetworkInfo());
+
+        StackPane contentArea = (StackPane) networkRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+    @FXML
+    private void openHTTPReachabilityChecker() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/networking-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        NetworkingToolController controller = loader.getController();
+        controller.setTool(new HTTPReachabilityChecker());
 
         StackPane contentArea = (StackPane) networkRoot.getParent();
         contentArea.getChildren().setAll(root);
