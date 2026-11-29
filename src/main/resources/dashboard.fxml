@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="dashboard" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.DashboardController">
+<VBox prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="dashboard" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.DashboardController">
     <padding>
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
@@ -23,18 +23,25 @@
                 <VBox prefWidth="300.0" styleClass="dashboard-card">
                     <children>
                         <Label styleClass="dashboard-card-title" text="OSINT Tools" />
-                        <Label styleClass="dashboard-card-number" text="5" />
+                        <Label styleClass="dashboard-card-number" text="6" />
                         <Label styleClass="dashboard-card-description" text="Available tools" />
                     </children>
                 </VBox>
 
                 <VBox prefWidth="300.0" styleClass="dashboard-card">
                     <children>
-                        <Label styleClass="dashboard-card-title" text="Networking" />
-                        <Label styleClass="dashboard-card-number" text="0" />
+                        <Label styleClass="dashboard-card-title" text="Utilities Tools" />
+                        <Label styleClass="dashboard-card-number" text="12" />
                         <Label styleClass="dashboard-card-description" text="Available tools" />
                     </children>
                 </VBox>
+            <VBox prefWidth="300.0" styleClass="dashboard-card">
+               <children>
+                  <Label styleClass="dashboard-card-title" text="Networking Tools" />
+                  <Label styleClass="dashboard-card-number" text="0" />
+                  <Label styleClass="dashboard-card-description" text="Available tools" />
+               </children>
+            </VBox>
             </children>
         </HBox>
 

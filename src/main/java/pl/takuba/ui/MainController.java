@@ -71,6 +71,7 @@ public class MainController {
                 case "Dashboard" -> "/dashboard.fxml";
                 case "OSINT" -> "/osint-view.fxml";
                 case "Utilities" -> "/utilities-view.fxml";
+                case "Networking" -> "/networking-view.fxml";
 
                 default -> null;
             };
