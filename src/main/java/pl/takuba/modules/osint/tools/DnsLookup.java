@@ -14,33 +14,6 @@ public class DnsLookup implements OsintTool{
     private StringBuilder result = new StringBuilder();
 
 
-
-
-   /* public void run() {
-        System.out.print("Enter domain or IP: ");
-        String input = scanner.nextLine().trim();
-
-        if (isIPAddress(input)) {
-            System.out.println("Detected IP address.");
-           lookupReverseDNS(input);
-
-        } else if (isValidDomain(input)) {
-            System.out.println("Detected domain.");
-
-            try {
-                InetAddress[] addresses = InetAddress.getAllByName(input);
-                displayResults(addresses);
-            } catch (UnknownHostException e) {
-                System.err.println("Could not resolve domain: " + input);
-            }
-
-            lookupMX(input);
-            lookupNS(input);
-
-        } else {
-            System.err.println("Invalid domain or IP address!");
-        }
-    }*/
     private boolean isIPAddress(String input) {
 
         if (input.contains(":")) {

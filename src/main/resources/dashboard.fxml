@@ -38,7 +38,7 @@
             <VBox prefWidth="300.0" styleClass="dashboard-card">
                <children>
                   <Label styleClass="dashboard-card-title" text="Networking Tools" />
-                  <Label styleClass="dashboard-card-number" text="0" />
+                  <Label styleClass="dashboard-card-number" text="2" />
                   <Label styleClass="dashboard-card-description" text="Available tools" />
                </children>
             </VBox>

@@ -1,22 +1,18 @@
 package pl.takuba.ui;
 
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
 
-import javafx.scene.control.*;
+import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
-import pl.takuba.modules.osint.tools.DnsLookup;
 import pl.takuba.modules.utilities.tools.*;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
-import java.io.IOException;
+
 
 
 public class UtilitiesController {
     @FXML
     private VBox utilitiesRoot;
-    private StackPane contentArea;
 
     @FXML
     private void openPasswordStrengthChecker() throws Exception{
@@ -32,9 +28,6 @@ public class UtilitiesController {
     }
 
 
-    public void setContentArea(StackPane contentArea) {
-        this.contentArea = contentArea;
-    }
 
     @FXML
     private void openBase64Encoder()throws Exception{

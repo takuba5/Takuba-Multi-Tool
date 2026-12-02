@@ -10,7 +10,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 import pl.takuba.modules.networking.NetworkingTool;
-import pl.takuba.modules.utilities.UtilitiesTool;
+
 
 import java.io.IOException;
 
