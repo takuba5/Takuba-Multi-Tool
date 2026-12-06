@@ -78,6 +78,18 @@
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
                         </VBox>
+                        <VBox fx:id="Traceroute" onMouseClicked="#openTraceroute" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+
+                            <children>
+                                <Label styleClass="osint-card-title" text="Traceroute" />
+                                <Label styleClass="osint-card-description" text="Traces the network path to a destination and displays the routers (hops) along the route." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
 
                     </children>
                 </GridPane>

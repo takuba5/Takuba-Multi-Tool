@@ -6,10 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import pl.takuba.modules.networking.tools.ArpTableViewer;
-import pl.takuba.modules.networking.tools.HTTPReachabilityChecker;
-import pl.takuba.modules.networking.tools.LocalNetworkInfo;
-import pl.takuba.modules.networking.tools.TcpConnectionTester;
+import pl.takuba.modules.networking.tools.*;
 
 
 public class NetworkingController {
@@ -68,4 +65,16 @@ public class NetworkingController {
         contentArea.getChildren().setAll(root);
     }
 
+    @FXML
+    private void openTraceroute() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/networking-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        NetworkingToolController controller = loader.getController();
+        controller.setTool(new Traceroute());
+
+        StackPane contentArea = (StackPane) networkRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
 }
