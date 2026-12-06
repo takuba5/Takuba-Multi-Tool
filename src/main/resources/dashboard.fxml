@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="dashboard" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.DashboardController">
+<VBox fx:id="dashboardRoot" prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="dashboard" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.DashboardController">
     <padding>
         <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
     </padding>
@@ -48,7 +48,7 @@
         <!-- Quick Access -->
         <Label styleClass="dashboard-section-title" text="Quick Access" />
 
-        <HBox styleClass="quick-access-item">
+        <HBox onMouseClicked="#openDNSLokup" styleClass="quick-access-item">
             <children>
                 <Label styleClass="quick-access-name" text="DNS Lookup" />
 
@@ -58,7 +58,7 @@
             </children>
         </HBox>
 
-        <HBox styleClass="quick-access-item">
+        <HBox onMouseClicked="#openIPLookup" styleClass="quick-access-item">
             <children>
                 <Label styleClass="quick-access-name" text="IP Lookup" />
 

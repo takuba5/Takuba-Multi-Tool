@@ -54,6 +54,30 @@
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
                         </VBox>
+                        <VBox fx:id="TcpConnectionTester" onMouseClicked="#openTcpConnectionTester" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+
+                            <children>
+                                <Label styleClass="osint-card-title" text="TCP Connection Tester" />
+                                <Label styleClass="osint-card-description" text="Tests TCP connectivity to a specified hostname or IP address and port." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+                        <VBox fx:id="ArpTableViewer" onMouseClicked="#openArpTableViewer" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+
+                            <children>
+                                <Label styleClass="osint-card-title" text="ARP Table Viewer" />
+                                <Label styleClass="osint-card-description" text="Displays the local system ARP cache (IP to MAC address mappings)." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
 
                     </children>
                 </GridPane>
