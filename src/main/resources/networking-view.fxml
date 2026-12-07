@@ -89,7 +89,18 @@
                                 <Label styleClass="osint-card-description" text="Traces the network path to a destination and displays the routers (hops) along the route." />
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
-                        </VBox>
+                        </VBox>   <VBox fx:id="TcpPortScanner" onMouseClicked="#openTcpPortScanner" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="0" GridPane.rowIndex="2">
+
+                        <padding>
+                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                        </padding>
+
+                        <children>
+                            <Label styleClass="osint-card-title" text="TCP Port Scanner" />
+                            <Label styleClass="osint-card-description" text="Checks the TCP connectivity of specified ports on a target host." />
+                            <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                        </children>
+                    </VBox>
 
                     </children>
                 </GridPane>

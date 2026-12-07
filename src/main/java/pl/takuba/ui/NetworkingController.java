@@ -77,4 +77,16 @@ public class NetworkingController {
         StackPane contentArea = (StackPane) networkRoot.getParent();
         contentArea.getChildren().setAll(root);
     }
+    @FXML
+    private void openTcpPortScanner()throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/networking-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        NetworkingToolController controller = loader.getController();
+        controller.setTool(new TcpPortScanner());
+
+        StackPane contentArea = (StackPane) networkRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
 }
