@@ -72,6 +72,7 @@ public class MainController {
                 case "OSINT" -> "/osint-view.fxml";
                 case "Utilities" -> "/utilities-view.fxml";
                 case "Networking" -> "/networking-view.fxml";
+                case "Local" -> "/local-view.fxml";
 
                 default -> null;
             };

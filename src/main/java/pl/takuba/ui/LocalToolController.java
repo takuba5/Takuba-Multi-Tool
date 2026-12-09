@@ -1,0 +1,68 @@
+package pl.takuba.ui;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
+import pl.takuba.modules.local.LocalTool;
+
+
+import java.io.IOException;
+
+
+public class LocalToolController {
+    @FXML
+    private Label titleLabel;
+
+    @FXML
+    private Label descriptionLabel;
+
+    @FXML
+    private Label inputLabel;
+
+    @FXML
+    private TextField inputField;
+
+    @FXML
+    private Button runButton;
+
+    @FXML
+    private TextArea resultArea;
+    private LocalTool currentTool;
+
+
+    public void setTool(LocalTool tool){
+        currentTool = tool;
+        titleLabel.setText(tool.getName());
+        descriptionLabel.setText(tool.getDescription());
+        inputLabel.setText(tool.getInputLabel());
+
+
+    }
+    @FXML
+    private void runTool(ActionEvent event){
+        String text =  inputField.getText();
+
+        resultArea.setText(currentTool.execute(text));
+        inputField.clear();
+    }
+
+    @FXML
+    private void goBack(ActionEvent event) throws IOException {
+        Parent view = FXMLLoader.load(
+                getClass().getResource("/local-view.fxml")
+        );
+
+        StackPane contentArea = (StackPane) titleLabel.getScene()
+                .getRoot()
+                .lookup("#contentArea");
+
+        contentArea.getChildren().setAll(view);
+    }
+
+}

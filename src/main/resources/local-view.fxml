@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="localRoot" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="osint-view" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.LocalController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    <children>
+        <Label styleClass="osint-title" text="Local Tools" />
+        <Label styleClass="osint-subtitle" text="Select a tool to start information gathering" />
+        <ScrollPane fitToHeight="false" fitToWidth="true" hbarPolicy="NEVER" styleClass="osint-scroll">
+            <content>
+                <GridPane hgap="20.0" styleClass="osint-grid" vgap="20.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="100.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="150.0" vgrow="NEVER" />
+                        <RowConstraints minHeight="150.0" vgrow="NEVER" />
+                        <RowConstraints minHeight="150.0" vgrow="NEVER" />
+                    </rowConstraints>
+                    <children>
+                        <VBox fx:id="SystemInformation" onMouseClicked="#openSystemInformation" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+
+                            <children>
+                                <Label styleClass="osint-card-title" text="System Information" />
+                                <Label styleClass="osint-card-description" text="Displays OS name, version, architecture, Java version, username and hostname." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+
+
+                    </children>
+                </GridPane>
+            </content>
+        </ScrollPane>
+    </children>
+</VBox>
