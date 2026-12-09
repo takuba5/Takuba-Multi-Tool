@@ -69,6 +69,7 @@ public class NetworkingController {
     private void openTraceroute() throws Exception{
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/networking-tool-view.fxml"));
 
+
         Parent root = loader.load();
 
         NetworkingToolController controller = loader.getController();
@@ -85,6 +86,19 @@ public class NetworkingController {
 
         NetworkingToolController controller = loader.getController();
         controller.setTool(new TcpPortScanner());
+
+        StackPane contentArea = (StackPane) networkRoot.getParent();
+        contentArea.getChildren().setAll(root);
+    }
+
+    @FXML
+    private void openTcpListener() throws Exception{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/networking-tool-view.fxml"));
+
+        Parent root = loader.load();
+
+        NetworkingToolController controller = loader.getController();
+        controller.setTool(new TcpListener());
 
         StackPane contentArea = (StackPane) networkRoot.getParent();
         contentArea.getChildren().setAll(root);

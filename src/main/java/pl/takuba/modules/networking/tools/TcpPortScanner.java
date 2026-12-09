@@ -40,6 +40,7 @@ public class TcpPortScanner implements NetworkingTool {
         String[] ports_split = split[1].split(",");
         int timeoutMS = 3000;
 
+
         result.append("Host: ").append(host).append("\n");
         for(int i=0;i< ports_split.length;i++){
             int port ;

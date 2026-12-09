@@ -1,5 +1,7 @@
 package pl.takuba.ui;
 
+import javafx.application.Platform;
+import pl.takuba.modules.networking.tools.TcpListener;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -34,13 +36,20 @@ public class NetworkingToolController {
     private TextArea resultArea;
     private NetworkingTool currentTool;
 
-    public void setTool(NetworkingTool tool){
-        currentTool =tool;
+    public void setTool(NetworkingTool tool) {
+        currentTool = tool;
+
         titleLabel.setText(tool.getName());
         descriptionLabel.setText(tool.getDescription());
         inputLabel.setText(tool.getInputLabel());
 
-
+        if (tool instanceof TcpListener tcpListener) {
+            tcpListener.setOutputCallback(message ->
+                    Platform.runLater(() ->
+                            resultArea.appendText(message + "\n")
+                    )
+            );
+        }
     }
     @FXML
     private void runTool(ActionEvent event){
