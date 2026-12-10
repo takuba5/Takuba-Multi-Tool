@@ -40,6 +40,30 @@
                                 <Label styleClass="osint-card-action" text="OPEN TOOL →" />
                             </children>
                         </VBox>
+                        <VBox fx:id="DiskInformation" onMouseClicked="#openDiskInformation" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+
+                            <children>
+                                <Label styleClass="osint-card-title" text="Disk Information" />
+                                <Label styleClass="osint-card-description" text="Displays available disk drives and their total, free and usable storage space." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
+                        <VBox fx:id="HardwareInformation" onMouseClicked="#openHardwareInformation" prefHeight="150.0" spacing="10.0" styleClass="osint-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+
+                            <children>
+                                <Label styleClass="osint-card-title" text="Hardware Informations" />
+                                <Label styleClass="osint-card-description" text="Displays available disk drives and their total, free and usable storage space." />
+                                <Label styleClass="osint-card-action" text="OPEN TOOL →" />
+                            </children>
+                        </VBox>
 
 
                     </children>
