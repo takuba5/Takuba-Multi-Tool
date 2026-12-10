@@ -20,7 +20,7 @@
         <HBox spacing="20.0" styleClass="dashboard-cards">
 
             <children>
-                <VBox prefWidth="300.0" styleClass="dashboard-card">
+                <VBox onMouseClicked="#openOSINTTools" prefWidth="300.0" styleClass="dashboard-card">
                     <children>
                         <Label styleClass="dashboard-card-title" text="OSINT Tools" />
                         <Label styleClass="dashboard-card-number" text="6" />
@@ -28,17 +28,24 @@
                     </children>
                 </VBox>
 
-                <VBox prefWidth="300.0" styleClass="dashboard-card">
+                <VBox onMouseClicked="#openUtilitiesTools" prefWidth="300.0" styleClass="dashboard-card">
                     <children>
                         <Label styleClass="dashboard-card-title" text="Utilities Tools" />
                         <Label styleClass="dashboard-card-number" text="12" />
                         <Label styleClass="dashboard-card-description" text="Available tools" />
                     </children>
                 </VBox>
-            <VBox prefWidth="300.0" styleClass="dashboard-card">
+            <VBox onMouseClicked="#openNetworkingTools" prefWidth="300.0" styleClass="dashboard-card">
                <children>
                   <Label styleClass="dashboard-card-title" text="Networking Tools" />
                   <Label styleClass="dashboard-card-number" text="7" />
+                  <Label styleClass="dashboard-card-description" text="Available tools" />
+               </children>
+            </VBox>
+            <VBox onMouseClicked="#openLocalTools" prefWidth="300.0" styleClass="dashboard-card">
+               <children>
+                  <Label styleClass="dashboard-card-title" text="Local Tools" />
+                  <Label styleClass="dashboard-card-number" text="3" />
                   <Label styleClass="dashboard-card-description" text="Available tools" />
                </children>
             </VBox>
