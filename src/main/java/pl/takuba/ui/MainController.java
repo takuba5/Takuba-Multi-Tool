@@ -73,6 +73,7 @@ public class MainController {
                 case "Utilities" -> "/utilities-view.fxml";
                 case "Networking" -> "/networking-view.fxml";
                 case "Local" -> "/local-view.fxml";
+                case "Settings" -> "/settings-view.fxml";
 
                 default -> null;
             };

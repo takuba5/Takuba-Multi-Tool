@@ -6,9 +6,10 @@ import java.util.Scanner;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import pl.takuba.ui.ThemeManager;
 
 public class Application extends javafx.application.Application{
-    private final Scanner scanner= new Scanner(System.in);
+
 
 
     @Override
@@ -16,12 +17,14 @@ public class Application extends javafx.application.Application{
 
         Parent root = FXMLLoader.load(getClass().getResource("/main-view.fxml"));
         Scene scene = new Scene(root, 1200, 750);
+
+        scene.getStylesheets().add(
+                getClass().getResource("/main.css").toExternalForm());
+        scene.getRoot().setStyle("-accent: Cyan;");
+
+        ThemeManager.apply(scene, ThemeManager.current());
+
         stage.setScene(scene);
         stage.show();
-
-        stage.setMinWidth(1000);
-        stage.setMinHeight(650);
-        stage.setResizable(true);
-        stage.centerOnScreen();
     }
 }
