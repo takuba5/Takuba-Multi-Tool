@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="settingsRoot" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" spacing="20.0" styleClass="osint-view" stylesheets="@main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pl.takuba.ui.SettingsController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    <children>
+        <Label styleClass="osint-title" text="Settings" />
+        <Label styleClass="osint-subtitle" text="Configure your Takuba Multi Tool experience" />
+      <VBox prefHeight="200.0" prefWidth="100.0">
+         <children>
+            <Label styleClass="osint-title" text="GENERAL" />
+            <VBox fx:id="appearanceCard" prefHeight="150.0" spacing="10.0" styleClass="osint-card">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Label styleClass="osint-card-title" text="APPEARANCE" />
+                  <Label styleClass="osint-card-description" text="Choose your preferred accent color." />
+                  <ChoiceBox fx:id="themeChoice" prefWidth="150.0" />
+                  <Button mnemonicParsing="false" onAction="#applyTheme" text="Apply Theme" />
+               </children>
+            </VBox>
+            <Label styleClass="osint-title" text="INFORMATION" />
+            <VBox fx:id="creditsCard" onMouseClicked="#openCredits" prefHeight="150.0" spacing="10.0" styleClass="osint-card">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Label styleClass="osint-card-title" text="Credits" />
+                  <Label styleClass="osint-card-description" text="Created By Takuba5" />
+                  <Label styleClass="osint-card-action" text="VIEW CREDITS →" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+    </children>
+</VBox>
