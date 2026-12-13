@@ -22,7 +22,11 @@ The project is also an opportunity to develop my skills in Java, object-oriented
 ### Networking
 - Local Network Information
 - HTTP Reachability Checker
-- More tools planned
+- ARP Table Viewer
+- TCP Connection Tester
+- TCP Listener
+- TCP Port Scanner
+- Traceroute
 
 ### Utilities
 - Password Strength Checker
@@ -77,7 +81,7 @@ mvn clean javafx:run
 ## Screenshots
 
 Screenshots of the application will be added here.
-![Main](src/main/resources/screenshots/main.jpg)
+![Main](src/main/resources/screenshots/main1.jpg)
 
 ## Project Status
 
