@@ -1,15 +1,23 @@
-
 /* =====================================================
    TAKUBA MULTI TOOL
-   Hacker Terminal - Neon Cyan Theme
    ===================================================== */
 
 
-/* =========================
-   GLOBAL APPLICATION
-   ========================= */
-
 .root {
+    /* Glowny kolor motywu - zmieniany z ThemeManager (setStyle na root) */
+    -accent: #42D9F5;
+
+    /* Kolory wyliczane z -accent */
+    -accent-mid: derive(-accent, -35%);
+    -accent-dark: derive(-accent, -45%);
+    -accent-bg: derive(-accent, -80%);
+    -accent-bg-hover: derive(-accent, -65%);
+    -accent-bg-pressed: derive(-accent, -85%);
+    -accent-nav-bg: derive(-accent, -83%);
+    -accent-nav-hover: derive(-accent, -86%);
+    -accent-highlight: derive(-accent, -62%);
+    -line: derive(-accent, -72%);
+
     -fx-background-color: #090D12;
     -fx-font-family: "Consolas";
     -fx-text-fill: #D5E4EC;
@@ -20,7 +28,7 @@
 }
 
 .separator *.line {
-    -fx-border-color: #1D303A;
+    -fx-border-color: -line;
     -fx-border-width: 1px 0 0 0;
 }
 
@@ -33,7 +41,7 @@
     -fx-background-color: #0D141B;
     -fx-padding: 12px 20px;
     -fx-alignment: CENTER_LEFT;
-    -fx-border-color: #18313B;
+    -fx-border-color: -line;
     -fx-border-width: 0 0 1px 0;
 }
 
@@ -67,14 +75,14 @@
 }
 
 .nav-button:hover {
-    -fx-background-color: #13232C;
-    -fx-text-fill: #42D9F5;
+    -fx-background-color: -accent-nav-hover;
+    -fx-text-fill: -accent;
 }
 
 .nav-button-active {
-    -fx-background-color: #102A35;
-    -fx-text-fill: #42D9F5;
-    -fx-border-color: #20BBD8;
+    -fx-background-color: -accent-nav-bg;
+    -fx-text-fill: -accent;
+    -fx-border-color: derive(-accent, -12%);
     -fx-border-width: 0 0 0 3px;
 }
 
@@ -96,7 +104,7 @@
 .status-bar {
     -fx-background-color: #0D141B;
     -fx-padding: 8px 15px;
-    -fx-border-color: #18313B;
+    -fx-border-color: -line;
     -fx-border-width: 1px 0 0 0;
 }
 
@@ -118,7 +126,7 @@
 }
 
 .dashboard-title {
-    -fx-text-fill: #42D9F5;
+    -fx-text-fill: -accent;
     -fx-font-size: 28px;
     -fx-font-family: "Consolas";
     -fx-font-weight: bold;
@@ -141,7 +149,7 @@
 .dashboard-card {
     -fx-background-color: #101922;
     -fx-background-radius: 8px;
-    -fx-border-color: #1D3541;
+    -fx-border-color: -line;
     -fx-border-radius: 8px;
     -fx-border-width: 1px;
     -fx-padding: 20px;
@@ -151,7 +159,7 @@
 
 .dashboard-card:hover {
     -fx-background-color: #13212C;
-    -fx-border-color: #268BA3;
+    -fx-border-color: -accent-mid;
 }
 
 .dashboard-card-title {
@@ -161,7 +169,7 @@
 }
 
 .dashboard-card-number {
-    -fx-text-fill: #42D9F5;
+    -fx-text-fill: -accent;
     -fx-font-size: 30px;
     -fx-font-family: "Consolas";
     -fx-font-weight: bold;
@@ -178,7 +186,7 @@
    ========================= */
 
 .dashboard-section-title {
-    -fx-text-fill: #42D9F5;
+    -fx-text-fill: -accent;
     -fx-font-size: 20px;
     -fx-font-family: "Consolas";
     -fx-font-weight: bold;
@@ -191,7 +199,7 @@
 .quick-access-item {
     -fx-background-color: #101922;
     -fx-background-radius: 8px;
-    -fx-border-color: #1D3541;
+    -fx-border-color: -line;
     -fx-border-radius: 8px;
     -fx-border-width: 1px;
     -fx-padding: 15px;
@@ -201,7 +209,7 @@
 
 .quick-access-item:hover {
     -fx-background-color: #13212C;
-    -fx-border-color: #268BA3;
+    -fx-border-color: -accent-mid;
 }
 
 .quick-access-name {
@@ -210,7 +218,7 @@
 }
 
 .quick-access-status {
-    -fx-text-fill: #42D9F5;
+    -fx-text-fill: -accent;
     -fx-font-size: 12px;
     -fx-font-family: "Consolas";
 }
@@ -227,7 +235,7 @@
 }
 
 .osint-title {
-    -fx-text-fill: #42D9F5;
+    -fx-text-fill: -accent;
     -fx-font-size: 28px;
     -fx-font-family: "Consolas";
     -fx-font-weight: bold;
@@ -251,7 +259,7 @@
 .osint-card {
     -fx-background-color: #101922;
     -fx-background-radius: 8px;
-    -fx-border-color: #1D3541;
+    -fx-border-color: -line;
     -fx-border-radius: 8px;
     -fx-border-width: 1px;
     -fx-padding: 20px;
@@ -260,7 +268,7 @@
 
 .osint-card:hover {
     -fx-background-color: #13212C;
-    -fx-border-color: #268BA3;
+    -fx-border-color: -accent-mid;
 }
 
 .osint-card-title {
@@ -275,7 +283,7 @@
 }
 
 .osint-card-action {
-    -fx-text-fill: #42D9F5;
+    -fx-text-fill: -accent;
     -fx-font-size: 12px;
     -fx-font-family: "Consolas";
 }
@@ -291,7 +299,7 @@
     -fx-background-color: #0D161E;
     -fx-text-fill: #D5E4EC;
     -fx-prompt-text-fill: #607583;
-    -fx-border-color: #24404D;
+    -fx-border-color: -line;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-padding: 10px;
@@ -299,7 +307,7 @@
 }
 
 .text-field:focused {
-    -fx-border-color: #42D9F5;
+    -fx-border-color: -accent;
 }
 
 
@@ -309,7 +317,7 @@
     -fx-background-color: #0D161E;
     -fx-text-fill: #D5E4EC;
     -fx-prompt-text-fill: #607583;
-    -fx-border-color: #24404D;
+    -fx-border-color: -line;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-padding: 10px;
@@ -322,9 +330,9 @@
     -fx-control-inner-background: #0D161E;
     -fx-text-fill: #D5E4EC;
     -fx-prompt-text-fill: #607583;
-    -fx-highlight-fill: #15566A;
+    -fx-highlight-fill: -accent-highlight;
     -fx-highlight-text-fill: white;
-    -fx-border-color: #24404D;
+    -fx-border-color: -line;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
     -fx-font-family: "Consolas";
@@ -338,23 +346,23 @@
 /* Buttons */
 
 .button {
-    -fx-background-color: #103440;
-    -fx-text-fill: #42D9F5;
+    -fx-background-color: -accent-bg;
+    -fx-text-fill: -accent;
     -fx-background-radius: 5px;
     -fx-border-radius: 5px;
-    -fx-border-color: #23778B;
+    -fx-border-color: -accent-dark;
     -fx-padding: 9px 16px;
     -fx-font-family: "Consolas";
     -fx-cursor: hand;
 }
 
 .button:hover {
-    -fx-background-color: #164958;
-    -fx-border-color: #42D9F5;
+    -fx-background-color: -accent-bg-hover;
+    -fx-border-color: -accent;
 }
 
 .button:pressed {
-    -fx-background-color: #0B2832;
+    -fx-background-color: -accent-bg-pressed;
 }
 
 
@@ -368,12 +376,12 @@
 }
 
 .scroll-bar .thumb {
-    -fx-background-color: #24404D;
+    -fx-background-color: -line;
     -fx-background-radius: 5px;
 }
 
 .scroll-bar .thumb:hover {
-    -fx-background-color: #268BA3;
+    -fx-background-color: -accent-mid;
 }
 
 .scroll-bar .track {
