@@ -97,7 +97,7 @@ Users are responsible for ensuring that their use of the tools complies with app
 
 ## Author
 
-Created by **Takuba5**
+Built by **Takuba5**. Some parts (theme switching, build/packing help, code review) were developed with AI assistance (Claude and ChatGPT).
 
 ---
 
