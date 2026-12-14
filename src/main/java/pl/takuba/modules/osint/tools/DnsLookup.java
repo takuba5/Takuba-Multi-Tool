@@ -1,12 +1,9 @@
 package pl.takuba.modules.osint.tools;
 
-
 import pl.takuba.modules.osint.OsintTool;
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-
-
 import org.xbill.DNS.*;
 import org.xbill.DNS.Record;
 

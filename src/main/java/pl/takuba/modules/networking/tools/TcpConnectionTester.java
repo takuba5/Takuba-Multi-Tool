@@ -1,10 +1,8 @@
 package pl.takuba.modules.networking.tools;
 
 import pl.takuba.modules.networking.NetworkingTool;
-
 import java.io.IOException;
 import java.net.InetSocketAddress;
-
 import java.net.Socket;
 public class TcpConnectionTester implements NetworkingTool {
 

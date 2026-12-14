@@ -1,8 +1,6 @@
 package pl.takuba.modules.networking.tools;
 
-
 import pl.takuba.modules.networking.NetworkingTool;
-
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
@@ -90,7 +88,7 @@ public class TcpPortScanner implements NetworkingTool {
         return result.toString();
     }
     private String portScanner(String address, int port) {
-        int timeoutMS = 1000;
+        int timeoutMS = 3000;
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(address, port), timeoutMS);
             return "Port " + port + " is OPEN";

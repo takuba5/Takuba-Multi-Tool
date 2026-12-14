@@ -1,7 +1,6 @@
 package pl.takuba.modules.networking.tools;
 
 import pl.takuba.modules.networking.NetworkingTool;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;

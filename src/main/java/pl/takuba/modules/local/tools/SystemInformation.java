@@ -1,7 +1,6 @@
 package pl.takuba.modules.local.tools;
 
 import pl.takuba.modules.local.LocalTool;
-
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 

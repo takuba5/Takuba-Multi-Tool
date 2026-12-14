@@ -1,9 +1,9 @@
 package pl.takuba.modules.osint.tools;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import pl.takuba.modules.osint.OsintTool;
-
 import java.io.IOException;
 import java.net.*;
 import java.net.http.HttpClient;

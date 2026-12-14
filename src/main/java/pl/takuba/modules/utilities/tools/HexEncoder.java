@@ -1,7 +1,6 @@
 package pl.takuba.modules.utilities.tools;
 
 import pl.takuba.modules.utilities.UtilitiesTool;
-
 import java.nio.charset.StandardCharsets;
 import java.util.HexFormat;
 

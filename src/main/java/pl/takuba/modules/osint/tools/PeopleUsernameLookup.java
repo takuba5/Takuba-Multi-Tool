@@ -2,7 +2,6 @@
 package pl.takuba.modules.osint.tools;
 
 import pl.takuba.modules.osint.OsintTool;
-
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;

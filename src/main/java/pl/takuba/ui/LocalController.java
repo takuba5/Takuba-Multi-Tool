@@ -1,6 +1,5 @@
 package pl.takuba.ui;
 
-
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -9,7 +8,7 @@ import javafx.scene.layout.VBox;
 import pl.takuba.modules.local.tools.DiskInformation;
 import pl.takuba.modules.local.tools.HardwareInformation;
 import pl.takuba.modules.local.tools.SystemInformation;
-import pl.takuba.modules.utilities.tools.*;
+
 
 
 public class LocalController {

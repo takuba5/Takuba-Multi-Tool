@@ -1,7 +1,7 @@
 package pl.takuba.modules.utilities.tools;
+
 import com.google.common.hash.Hashing;
 import pl.takuba.modules.utilities.UtilitiesTool;
-
 import java.nio.charset.StandardCharsets;
 
 public class SHA256HashGenerator implements UtilitiesTool {

@@ -2,14 +2,13 @@ package pl.takuba;
 
 import javafx.stage.Stage;
 
-import java.util.Scanner;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import pl.takuba.ui.ThemeManager;
 
 public class Application extends javafx.application.Application{
-
 
 
     @Override

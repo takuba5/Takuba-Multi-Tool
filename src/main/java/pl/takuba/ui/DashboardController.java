@@ -8,15 +8,11 @@ import javafx.scene.layout.VBox;
 import pl.takuba.modules.osint.tools.DnsLookup;
 import pl.takuba.modules.osint.tools.IPLookup;
 
-import javax.xml.stream.events.EntityReference;
 
 public class DashboardController {
 
-
     @FXML
     private VBox dashboardRoot;
-
-
 
     @FXML
     private void openDNSLokup() throws Exception{

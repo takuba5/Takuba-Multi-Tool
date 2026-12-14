@@ -1,8 +1,6 @@
-
 package pl.takuba.modules.osint.tools;
 
 import pl.takuba.modules.osint.OsintTool;
-
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
