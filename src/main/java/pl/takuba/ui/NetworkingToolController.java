@@ -52,11 +52,25 @@ public class NetworkingToolController {
         }
     }
     @FXML
-    private void runTool(ActionEvent event){
-        String text =  inputField.getText();
+    private void runTool(ActionEvent event) {
+        String text = inputField.getText();
+        runButton.setDisable(true);
+        resultArea.setText("Loading...");
 
-        resultArea.setText(currentTool.execute(text));
-        inputField.clear();
+        new Thread(() -> {
+            String result;
+            try {
+                result = currentTool.execute(text);
+            } catch (Exception e) {
+                result = "Error: " + e.getMessage();
+            }
+
+            String finalResult = result;
+            Platform.runLater(() -> {
+                resultArea.setText(finalResult);
+                runButton.setDisable(false);
+            });
+        }).start();
     }
     @FXML
     private void goBack(ActionEvent event) throws IOException {
